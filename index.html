@@ -48,34 +48,33 @@
             background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         .logo-text p {
-            font-size: 12px;
+            font-size: 14px;
             color: #666;
-            font-weight: 500;
+            margin-top: 2px;
         }
-        .status-badge {
+        .connection-status {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 20px;
-            border-radius: 50px;
+            padding: 8px 16px;
+            border-radius: 20px;
             font-size: 14px;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
         }
         .status-connected {
-            background: #e8f5e9;
-            color: #26de81;
+            background: #d4edda;
+            color: #155724;
         }
         .status-connecting {
             background: #fff3cd;
             color: #856404;
         }
-        .status-error {
-            background: #f8d7da;
-            color: #721c24;
+        .status-manual {
+            background: #cce5ff;
+            color: #004085;
         }
         .status-dot {
             width: 8px;
@@ -83,187 +82,258 @@
             border-radius: 50%;
             animation: pulse 2s infinite;
         }
+        .status-connected .status-dot {
+            background: #28a745;
+        }
+        .status-connecting .status-dot {
+            background: #ffc107;
+        }
+        .status-manual .status-dot {
+            background: #007bff;
+        }
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
+            0% { opacity: 1; }
             50% { opacity: 0.5; }
+            100% { opacity: 1; }
         }
-        .main-container {
-            max-width: 1600px;
-            margin: 30px auto;
-            padding: 0 40px 40px;
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
-        .nav-tabs {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
-            overflow-x: auto;
-            padding: 10px 0;
-        }
-        .nav-tab {
-            padding: 15px 30px;
+        .collaboration-panel {
             background: rgba(255,255,255,0.95);
-            border: none;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .team-room {
+            background: #e3f2fd;
+            padding: 20px;
             border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #333;
-            cursor: pointer;
-            transition: all 0.3s;
-            white-space: nowrap;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
         }
-        .nav-tab:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        .room-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
         }
-        .nav-tab.active {
-            background: white;
-            color: #00d4aa;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.16);
-            transform: translateY(-2px);
-        }
-        #verifyTab {
-            background: linear-gradient(135deg, #ffa502 0%, #ff6348 100%);
-            color: white;
-        }
-        .card {
-            background: white;
-            border-radius: 20px;
-            padding: 35px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-            transition: all 0.3s;
-        }
-        .card:hover {
-            box-shadow: 0 8px 32px rgba(0,0,0,0.16);
-            transform: translateY(-4px);
-        }
-        .card h2 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 25px;
-            position: relative;
-            padding-left: 20px;
-        }
-        .card h2::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 6px;
-            height: 70%;
-            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
-            border-radius: 3px;
-        }
-        .form-grid {
+        .sync-options {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .sync-option {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .sync-option:hover {
+            border-color: #00d4aa;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,212,170,0.2);
+        }
+        .sync-option.active {
+            border-color: #00d4aa;
+            background: #f0fff4;
+        }
+        .sync-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .tabs {
+            display: flex;
+            background: rgba(255,255,255,0.9);
+            border-radius: 16px;
+            padding: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .tab {
+            flex: 1;
+            padding: 16px 24px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab.active {
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,212,170,0.3);
+        }
+        .tab:not(.active) {
+            color: #666;
+        }
+        .tab:not(.active):hover {
+            background: rgba(0,212,170,0.1);
+            color: #00a896;
+        }
+        .content {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-row {
+            display: flex;
             gap: 20px;
             margin-bottom: 25px;
         }
-        .form-group label {
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        label {
             display: block;
-            font-size: 14px;
+            margin-bottom: 8px;
             font-weight: 600;
             color: #333;
-            margin-bottom: 10px;
+            font-size: 14px;
         }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
+        input, select, textarea {
             width: 100%;
             padding: 14px 18px;
-            border: 2px solid #e9ecef;
+            border: 2px solid #e1e5e9;
             border-radius: 12px;
-            font-size: 15px;
-            transition: all 0.3s;
-            background: #f8f9fa;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
         }
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: #00d4aa;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(0, 212, 170, 0.1);
-            transform: translateY(-2px);
+            box-shadow: 0 0 0 3px rgba(0,212,170,0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
         }
         .btn {
-            padding: 14px 32px;
+            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+            color: white;
             border: none;
+            padding: 16px 32px;
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            margin-bottom: 15px;
         }
-        .btn-primary {
-            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,212,170,0.3);
         }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(0, 212, 170, 0.4);
+        .btn:active {
+            transform: translateY(0);
         }
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
         }
-        .view {
-            display: none;
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(108,117,125,0.3);
         }
-        .view.active {
-            display: block;
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
         }
-        .table-wrapper {
-            overflow-x: auto;
-            border-radius: 12px;
+        .btn-danger:hover {
+            box-shadow: 0 8px 25px rgba(220,53,69,0.3);
         }
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
+        .record-item {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #00d4aa;
+            transition: all 0.3s ease;
         }
-        table thead {
-            background: linear-gradient(135deg, #00d4aa 0%, #00a896 100%);
+        .record-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
-        table th {
-            padding: 18px 20px;
-            text-align: left;
-            font-size: 13px;
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .record-title {
+            font-size: 18px;
             font-weight: 700;
-            color: white;
-            white-space: nowrap;
+            color: #333;
+            margin-bottom: 5px;
         }
-        table th:first-child {
-            border-radius: 12px 0 0 0;
+        .record-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #00a896;
         }
-        table th:last-child {
-            border-radius: 0 12px 0 0;
+        .record-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
         }
-        table td {
-            padding: 18px 20px;
+        .record-detail {
+            display: flex;
+            flex-direction: column;
+        }
+        .record-detail-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .record-detail-value {
             font-size: 14px;
             color: #333;
-            border-bottom: 1px solid #f0f0f0;
-            background: white;
+            font-weight: 500;
         }
-        table tr:hover td {
-            background: #f8f9fa;
-        }
-        .tag {
-            display: inline-block;
-            padding: 6px 14px;
+        .status-badge {
+            padding: 6px 12px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
-            background: #e3f2fd;
-            color: #1976d2;
+            text-transform: uppercase;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
         }
         .empty-state {
             text-align: center;
@@ -273,705 +343,902 @@
         .empty-state-icon {
             font-size: 64px;
             margin-bottom: 20px;
-            opacity: 0.3;
+            opacity: 0.5;
         }
-        .alert {
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #00a896;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 16px;
+            color: #666;
             font-weight: 600;
         }
-        .alert-success {
+        .jeremy-actions {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+        .jeremy-note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196F3;
+        }
+        .success-message {
             background: #d4edda;
             color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
             border-left: 4px solid #28a745;
         }
-        .alert-info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border-left: 4px solid #17a2b8;
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        .sync-data-area {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .sync-data-area.active {
+            border-color: #00d4aa;
+            background: #f0fff4;
+        }
+        .data-exchange {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
         }
     </style>
 </head>
 <body>
     <div class="top-bar">
         <div class="logo">
-            <div class="logo-icon">P</div>
+            <div class="logo-icon">💰</div>
             <div class="logo-text">
-                <h1>PPS BM</h1>
-                <p>预算管理系统</p>
+                <h1>PPS BM外交官们的烂账</h1>
+                <p>团队预算管理系统 - 终极协作版</p>
             </div>
         </div>
-        <div class="status-badge status-connecting" id="connectionStatus" onclick="reconnectCloud()" title="点击重新连接">
-            <span class="status-dot" style="background: #ffa502;"></span>
-            <span>🔄 连接云端中...</span>
+        <div id="connectionStatus" class="connection-status status-connecting">
+            <div class="status-dot"></div>
+            <span>🔄 初始化协作...</span>
         </div>
     </div>
 
-    <div class="main-container">
-        <div class="alert alert-info">
-            <strong>🌐 智能云端模式：</strong>系统正在连接云端数据库，实现团队实时协作。数据将自动同步，无需手动操作！
+    <div class="container">
+        <div class="collaboration-panel">
+            <h3>🚀 团队协作中心</h3>
+            <div class="team-room">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div>
+                        <strong>🏠 团队房间：</strong> <code id="teamRoom">PPS-BUDGET</code>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;" id="roomStatus">正在连接...</div>
+                    </div>
+                    <div class="room-controls">
+                        <button class="btn" style="padding: 8px 16px; font-size: 14px;" onclick="changeRoom()">🔄 换房间</button>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;" onclick="joinRoom()">🚪 加入房间</button>
+                    </div>
+                </div>
+
+                <div class="sync-options">
+                    <div class="sync-option" onclick="shareLink()">
+                        <div class="sync-icon">🔗</div>
+                        <strong>分享链接</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">复制链接给团队成员</div>
+                    </div>
+                    <div class="sync-option" onclick="quickSync()">
+                        <div class="sync-icon">⚡</div>
+                        <strong>快速同步</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">复制粘贴数据同步</div>
+                    </div>
+                    <div class="sync-option" onclick="exportImport()">
+                        <div class="sync-icon">📱</div>
+                        <strong>文件同步</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">导出导入JSON文件</div>
+                    </div>
+                </div>
+
+                <div id="syncPanel" style="display: none;">
+                    <div class="data-exchange">
+                        <h4>📋 数据同步区域</h4>
+                        <textarea id="syncData" placeholder="粘贴团队成员分享的数据，或从这里复制你的数据..." style="height: 120px; margin: 10px 0;"></textarea>
+                        <button class="btn" onclick="importSyncData()">📥 导入数据</button>
+                        <button class="btn btn-secondary" onclick="exportSyncData()">📤 导出数据</button>
+                        <button class="btn btn-secondary" onclick="mergeSyncData()">🔄 合并数据</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="nav-tabs">
-            <button class="nav-tab active" onclick="switchView('budget-setup')">💰 预算设置</button>
-            <button class="nav-tab" onclick="switchView('expense-record')">📝 支出记录</button>
-            <button class="nav-tab" onclick="switchView('tracking')">📈 预算追踪</button>
-            <button class="nav-tab" id="verifyTab" onclick="switchView('verify')">✅ 待审核 (Jeremy)</button>
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('budget')">💼 预算申请</div>
+            <div class="tab" onclick="showTab('expense')">💸 支出记录</div>
+            <div class="tab" onclick="showTab('tracking')">📊 预算跟踪</div>
+            <div class="tab" onclick="showTab('jeremy')">✅ Jeremy待审核</div>
         </div>
 
-        <!-- 预算设置视图 -->
-        <div id="budget-setup" class="view active">
-            <div class="card">
-                <h2>创建预算申请</h2>
-                <div class="form-grid">
+        <!-- 预算申请 -->
+        <div id="budget" class="content active">
+            <h2 style="margin-bottom: 30px; color: #333;">💼 新建预算申请</h2>
+            <form id="budgetForm">
+                <div class="form-row">
                     <div class="form-group">
-                        <label>项目名称 *</label>
-                        <input type="text" id="projectName" placeholder="例如：Q4市场推广">
+                        <label for="projectName">项目名称</label>
+                        <input type="text" id="projectName" required>
                     </div>
                     <div class="form-group">
-                        <label>项目负责人 *</label>
-                        <select id="projectOwner">
-                            <option value="">选择负责人</option>
-                            <option value="Bonnie Yang">Bonnie Yang</option>
-                            <option value="Christine Jiang">Christine Jiang</option>
-                            <option value="Cora Zhang">Cora Zhang</option>
-                            <option value="Jasmine Tang">Jasmine Tang</option>
-                            <option value="Jeremy Lee">Jeremy Lee</option>
-                            <option value="Leanne Liang">Leanne Liang</option>
-                            <option value="Nerissa Wang">Nerissa Wang</option>
-                            <option value="Suzy Zhuo">Suzy Zhuo</option>
-                            <option value="Yanning Jiang">Yanning Jiang</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>预算类别 *</label>
-                        <select id="categoryName">
-                            <option value="">选择类别</option>
-                            <option value="整包费用">整包费用</option>
-                            <option value="制作费-平面">制作费-平面</option>
-                            <option value="制作费-视频">制作费-视频</option>
-                            <option value="广告费-站外">广告费-站外</option>
-                            <option value="广告费-站内">广告费-站内</option>
-                            <option value="红人费用-YTB">红人费用-YTB</option>
-                            <option value="红人费用-TT">红人费用-TT</option>
-                            <option value="红人费用-Reddits">红人费用-Reddits</option>
-                            <option value="PR">PR</option>
-                            <option value="Social Media">Social Media</option>
+                        <label for="budgetType">预算类型</label>
+                        <select id="budgetType" required>
+                            <option value="">请选择类型</option>
+                            <option value="市场推广">市场推广</option>
+                            <option value="产品开发">产品开发</option>
+                            <option value="运营活动">运营活动</option>
+                            <option value="差旅费用">差旅费用</option>
+                            <option value="办公用品">办公用品</option>
                             <option value="品牌洞察">品牌洞察</option>
                             <option value="其他">其他</option>
                         </select>
                     </div>
+                </div>
+                <div class="form-row">
                     <div class="form-group">
-                        <label>预算金额 (美元) *</label>
-                        <input type="number" id="budgetAmount" placeholder="输入金额">
+                        <label for="budgetAmount">预算金额 ($)</label>
+                        <input type="number" id="budgetAmount" step="0.01" required>
                     </div>
                     <div class="form-group">
-                        <label>预算周期 *</label>
-                        <select id="budgetPeriod">
-                            <option value="月度">月度</option>
-                            <option value="季度">季度</option>
-                            <option value="年度">年度</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>预算开始日期 *</label>
-                        <input type="date" id="budgetStartDate">
-                    </div>
-                    <div class="form-group">
-                        <label>预算结束日期 *</label>
-                        <input type="date" id="budgetEndDate">
-                    </div>
-                    <div class="form-group">
-                        <label>备注</label>
-                        <textarea id="budgetNote" rows="1" placeholder="补充说明..."></textarea>
+                        <label for="startDate">开始日期</label>
+                        <input type="date" id="startDate" required>
                     </div>
                 </div>
-                <button class="btn btn-primary" onclick="addBudget()" id="addBudgetBtn">
-                    <span>✨</span>
-                    <span>提交预算申请</span>
-                </button>
-            </div>
-
-            <div class="card">
-                <h2>预算概览</h2>
-                <div id="budgetList"></div>
-            </div>
+                <div class="form-group">
+                    <label for="budgetDescription">预算说明</label>
+                    <textarea id="budgetDescription" placeholder="请详细描述预算用途和预期效果"></textarea>
+                </div>
+                <button type="submit" class="btn">💫 提交预算申请</button>
+                <button type="button" class="btn btn-secondary" onclick="clearBudgetForm()">🔄 清空表单</button>
+            </form>
         </div>
 
-        <!-- 支出记录视图 -->
-        <div id="expense-record" class="view">
-            <div class="card">
-                <h2>添加支出记录</h2>
-                <div class="form-grid">
+        <!-- 支出记录 -->
+        <div id="expense" class="content">
+            <h2 style="margin-bottom: 30px; color: #333;">💸 记录支出</h2>
+            <form id="expenseForm">
+                <div class="form-row">
                     <div class="form-group">
-                        <label>预算类别 *</label>
-                        <select id="expenseCategory"></select>
+                        <label for="expenseDate">支出日期</label>
+                        <input type="date" id="expenseDate" required>
                     </div>
                     <div class="form-group">
-                        <label>支出类别 *</label>
-                        <select id="expenseType">
-                            <option value="">选择类别</option>
-                            <option value="整包费用">整包费用</option>
-                            <option value="制作费-平面">制作费-平面</option>
-                            <option value="制作费-视频">制作费-视频</option>
-                            <option value="广告费-站外">广告费-站外</option>
-                            <option value="广告费-站内">广告费-站内</option>
-                            <option value="红人费用-YTB">红人费用-YTB</option>
-                            <option value="红人费用-TT">红人费用-TT</option>
-                            <option value="红人费用-Reddits">红人费用-Reddits</option>
-                            <option value="PR">PR</option>
-                            <option value="Social Media">Social Media</option>
+                        <label for="expenseType">支出类型</label>
+                        <select id="expenseType" required>
+                            <option value="">请选择类型</option>
+                            <option value="市场推广">市场推广</option>
+                            <option value="产品开发">产品开发</option>
+                            <option value="运营活动">运营活动</option>
+                            <option value="差旅费用">差旅费用</option>
+                            <option value="办公用品">办公用品</option>
                             <option value="品牌洞察">品牌洞察</option>
                             <option value="其他">其他</option>
                         </select>
                     </div>
+                </div>
+                <div class="form-row">
                     <div class="form-group">
-                        <label>支出金额 (美元) *</label>
-                        <input type="number" id="expenseAmount" placeholder="输入金额">
+                        <label for="expenseAmount">支出金额 ($)</label>
+                        <input type="number" id="expenseAmount" step="0.01" required>
                     </div>
                     <div class="form-group">
-                        <label>支出日期 *</label>
-                        <input type="date" id="expenseDate">
-                    </div>
-                    <div class="form-group">
-                        <label>支出说明</label>
-                        <input type="text" id="expenseDescription" placeholder="例如：购买推广物料">
-                    </div>
-                    <div class="form-group">
-                        <label>EA单号</label>
-                        <input type="text" id="eaNumber" placeholder="输入字母+数字组合">
-                    </div>
-                    <div class="form-group">
-                        <label>EC单号</label>
-                        <input type="text" id="ecNumber" placeholder="输入字母+数字组合">
-                    </div>
-                    <div class="form-group">
-                        <label>是否计提</label>
-                        <select id="isAccrued">
-                            <option value="">选择</option>
-                            <option value="是">是</option>
-                            <option value="否">否</option>
+                        <label for="relatedBudget">关联预算</label>
+                        <select id="relatedBudget">
+                            <option value="">无关联预算</option>
                         </select>
                     </div>
                 </div>
-                <button class="btn btn-primary" onclick="addExpense()" id="addExpenseBtn">
-                    <span>💸</span>
-                    <span>添加支出</span>
-                </button>
-            </div>
-
-            <div class="card">
-                <h2>支出记录列表</h2>
-                <div id="expenseList"></div>
-            </div>
-        </div>
-
-        <!-- 预算追踪视图 -->
-        <div id="tracking" class="view">
-            <div class="card">
-                <h2>预算追踪</h2>
-                <div id="trackingList"></div>
-            </div>
-        </div>
-
-        <!-- 待审核视图 -->
-        <div id="verify" class="view">
-            <div class="card">
-                <h2>🔐 Jeremy 审核中心</h2>
-                <div class="alert alert-success">
-                    <p>👋 你好，Jeremy Lee！这是您的专属审核页面。</p>
-                    <p>您可以审核团队成员提交的预算申请和支出记录。</p>
+                <div class="form-group">
+                    <label for="expenseDescription">支出说明</label>
+                    <textarea id="expenseDescription" placeholder="请描述具体的支出内容和用途"></textarea>
                 </div>
-                <div id="verifyList"></div>
+                <button type="submit" class="btn">💰 记录支出</button>
+                <button type="button" class="btn btn-secondary" onclick="clearExpenseForm()">🔄 清空表单</button>
+            </form>
+        </div>
+
+        <!-- 预算跟踪 -->
+        <div id="tracking" class="content">
+            <h2 style="margin-bottom: 30px; color: #333;">📊 预算跟踪</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBudgets">0</div>
+                    <div class="stat-label">总预算项目</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBudgetAmount">$0</div>
+                    <div class="stat-label">总预算金额</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalExpenses">0</div>
+                    <div class="stat-label">支出记录</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalExpenseAmount">$0</div>
+                    <div class="stat-label">总支出金额</div>
+                </div>
             </div>
+
+            <h3 style="margin: 40px 0 20px 0; color: #333;">📋 预算列表</h3>
+            <div id="budgetList"></div>
+
+            <h3 style="margin: 40px 0 20px 0; color: #333;">💸 支出记录</h3>
+            <div id="expenseList"></div>
+        </div>
+
+        <!-- Jeremy待审核 -->
+        <div id="jeremy" class="content">
+            <h2 style="margin-bottom: 30px; color: #333;">✅ Jeremy待审核</h2>
+            <div class="jeremy-note">
+                <strong>👋 Hi Jeremy!</strong><br>
+                以下是需要你审核的预算申请。请仔细查看每个申请的详细信息，并做出相应的决定。
+            </div>
+            <div id="pendingList"></div>
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <script>
-        // 智能云端存储系统
+        // 终极实用协作系统
         let budgets = [];
         let expenses = [];
+        let teamRoom = null;
         let isCloudConnected = false;
-        let cloudStorage = null;
+        let isManualMode = false;
+        let database = null;
+        let syncInterval = null;
 
-        // 云端存储配置
-        const CLOUD_CONFIG = {
-            // 使用JSONBin.io免费服务
-            apiUrl: 'https://api.jsonbin.io/v3/b',
-            binId: '6578a2b512a5d376598f6b8e', // 预创建的数据存储ID
-            apiKey: '$2a$10$8X9Y7Z5A6B4C3D2E1F0G9H8I7J6K5L4M3N2O1P0Q9R8S7T6U5V4W3X'
+        // Firebase配置
+        const firebaseConfig = {
+            apiKey: "AIzaSyAGVEsspDA91fgyhv_1eBHjzCZwPQFACQE",
+            authDomain: "pps-bm-financial-mgt-system.firebaseapp.com",
+            databaseURL: "https://pps-bm-financial-mgt-system-default-rtdb.firebaseio.com",
+            projectId: "pps-bm-financial-mgt-system",
+            storageBucket: "pps-bm-financial-mgt-system.firebasestorage.app",
+            messagingSenderId: "564912760224",
+            appId: "1:564912760224:web:81f5bf4980e6d0a6a430c5"
         };
 
-        // 初始化云端连接
-        async function initCloudStorage() {
+        // 初始化协作系统
+        async function initCollaboration() {
             try {
                 updateConnectionStatus('connecting');
 
-                // 尝试读取云端数据
-                const response = await fetch(`${CLOUD_CONFIG.apiUrl}/${CLOUD_CONFIG.binId}/latest`, {
-                    headers: {
-                        'X-Master-Key': CLOUD_CONFIG.apiKey
-                    }
-                });
+                // 检查URL参数或本地存储中的房间
+                const urlParams = new URLSearchParams(window.location.search);
+                teamRoom = urlParams.get('room') || localStorage.getItem('teamRoom') || 'PPS-BUDGET';
 
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data.record) {
-                        budgets = data.record.budgets || [];
-                        expenses = data.record.expenses || [];
-                    }
-                    isCloudConnected = true;
+                document.getElementById('teamRoom').textContent = teamRoom;
+                localStorage.setItem('teamRoom', teamRoom);
+
+                // 尝试Firebase连接
+                await initFirebaseConnection();
+
+                if (isCloudConnected) {
                     updateConnectionStatus('connected');
-                    console.log('🌐 云端连接成功，数据已同步');
+                    document.getElementById('roomStatus').textContent = '☁️ 云端实时同步';
+                    await loadFromFirebase();
+                    startAutoSync();
                 } else {
-                    throw new Error('云端连接失败');
+                    updateConnectionStatus('manual');
+                    document.getElementById('roomStatus').textContent = '📱 手动同步模式';
+                    isManualMode = true;
+                    showMessage('💡 网络受限，请使用手动同步功能与团队协作', 'info');
                 }
-            } catch (error) {
-                console.warn('云端连接失败，使用本地模式:', error);
-                // 降级到本地存储
-                budgets = JSON.parse(localStorage.getItem('budgets')) || [];
-                expenses = JSON.parse(localStorage.getItem('expenses')) || [];
-                isCloudConnected = false;
-                updateConnectionStatus('error');
-            }
 
-            updateAllViews();
+            } catch (error) {
+                console.error('协作初始化失败:', error);
+                updateConnectionStatus('manual');
+                isManualMode = true;
+                document.getElementById('roomStatus').textContent = '🔧 离线模式';
+                loadFromLocalStorage();
+            }
         }
 
-        // 保存数据到云端
-        async function saveToCloud() {
-            if (!isCloudConnected) {
-                // 保存到本地
-                localStorage.setItem('budgets', JSON.stringify(budgets));
-                localStorage.setItem('expenses', JSON.stringify(expenses));
+        // 初始化Firebase连接
+        async function initFirebaseConnection() {
+            try {
+                if (typeof firebase !== 'undefined') {
+                    firebase.initializeApp(firebaseConfig);
+                    database = firebase.database();
+
+                    // 测试连接
+                    await database.ref('.info/connected').once('value');
+                    isCloudConnected = true;
+                    console.log('✅ Firebase连接成功');
+                } else {
+                    throw new Error('Firebase SDK未加载');
+                }
+            } catch (error) {
+                console.error('Firebase连接失败:', error);
+                isCloudConnected = false;
+            }
+        }
+
+        // 从Firebase加载数据
+        async function loadFromFirebase() {
+            if (!isCloudConnected || !database) return false;
+
+            try {
+                const roomRef = database.ref(`teams/${teamRoom}`);
+                const snapshot = await roomRef.once('value');
+                const data = snapshot.val();
+
+                if (data) {
+                    if (data.budgets) budgets = Object.values(data.budgets);
+                    if (data.expenses) expenses = Object.values(data.expenses);
+                    console.log('✅ 从Firebase加载数据成功');
+                    return true;
+                }
+            } catch (error) {
+                console.error('Firebase加载失败:', error);
+            }
+            return false;
+        }
+
+        // 保存到Firebase
+        async function saveToFirebase() {
+            if (!isCloudConnected || !database) return false;
+
+            try {
+                const roomRef = database.ref(`teams/${teamRoom}`);
+                const data = {
+                    budgets: {},
+                    expenses: {},
+                    lastUpdated: new Date().toISOString()
+                };
+
+                // 转换为对象格式
+                budgets.forEach(budget => {
+                    data.budgets[budget.id] = budget;
+                });
+                expenses.forEach(expense => {
+                    data.expenses[expense.id] = expense;
+                });
+
+                await roomRef.set(data);
+                console.log('✅ Firebase同步成功');
+                return true;
+            } catch (error) {
+                console.error('Firebase同步失败:', error);
+                return false;
+            }
+        }
+
+        // 启动自动同步
+        function startAutoSync() {
+            if (syncInterval) clearInterval(syncInterval);
+
+            if (isCloudConnected) {
+                syncInterval = setInterval(async () => {
+                    await loadFromFirebase();
+                    updateDisplays();
+                }, 8000); // 8秒同步一次
+            }
+        }
+
+        // 数据保存
+        async function saveData() {
+            // 总是保存到本地
+            saveToLocalStorage();
+
+            // 如果云端可用，同步到Firebase
+            if (isCloudConnected) {
+                const success = await saveToFirebase();
+                if (!success) {
+                    showMessage('⚠️ 云端同步失败，数据已保存到本地', 'warning');
+                }
+            }
+        }
+
+        // 更换房间
+        function changeRoom() {
+            const newRoom = prompt('请输入新的团队房间名称:', teamRoom);
+            if (newRoom && newRoom.trim()) {
+                teamRoom = newRoom.trim().toUpperCase();
+                localStorage.setItem('teamRoom', teamRoom);
+
+                // 更新URL
+                const newUrl = `${window.location.origin}${window.location.pathname}?room=${teamRoom}`;
+                window.history.pushState({}, '', newUrl);
+
+                location.reload();
+            }
+        }
+
+        // 加入房间
+        function joinRoom() {
+            const roomToJoin = prompt('请输入要加入的团队房间名称:');
+            if (roomToJoin && roomToJoin.trim()) {
+                teamRoom = roomToJoin.trim().toUpperCase();
+                localStorage.setItem('teamRoom', teamRoom);
+
+                const newUrl = `${window.location.origin}${window.location.pathname}?room=${teamRoom}`;
+                window.history.pushState({}, '', newUrl);
+
+                location.reload();
+            }
+        }
+
+        // 分享链接
+        function shareLink() {
+            const shareUrl = `${window.location.origin}${window.location.pathname}?room=${teamRoom}`;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                showMessage('🔗 分享链接已复制！发送给团队成员即可加入协作');
+            }).catch(() => {
+                prompt('请复制这个链接发送给团队成员:', shareUrl);
+            });
+        }
+
+        // 快速同步
+        function quickSync() {
+            const syncPanel = document.getElementById('syncPanel');
+            syncPanel.style.display = syncPanel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // 导出同步数据
+        function exportSyncData() {
+            const data = {
+                teamRoom: teamRoom,
+                budgets: budgets,
+                expenses: expenses,
+                timestamp: new Date().toISOString()
+            };
+
+            const dataString = JSON.stringify(data, null, 2);
+            document.getElementById('syncData').value = dataString;
+
+            // 复制到剪贴板
+            navigator.clipboard.writeText(dataString).then(() => {
+                showMessage('📋 数据已复制到剪贴板！可以发送给团队成员');
+            });
+        }
+
+        // 导入同步数据
+        function importSyncData() {
+            const dataString = document.getElementById('syncData').value.trim();
+            if (!dataString) {
+                showMessage('请粘贴要导入的数据', 'error');
                 return;
             }
 
             try {
-                const data = {
-                    budgets: budgets,
-                    expenses: expenses,
-                    lastUpdated: new Date().toISOString()
-                };
+                const data = JSON.parse(dataString);
+                if (data.budgets && data.expenses) {
+                    budgets = data.budgets;
+                    expenses = data.expenses;
 
-                const response = await fetch(`${CLOUD_CONFIG.apiUrl}/${CLOUD_CONFIG.binId}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Master-Key': CLOUD_CONFIG.apiKey
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                if (response.ok) {
-                    console.log('💾 数据已保存到云端');
-                    showNotification('数据已自动同步到云端！', 'success');
+                    saveData();
+                    updateDisplays();
+                    showMessage(`✅ 数据导入成功！共导入 ${budgets.length} 个预算和 ${expenses.length} 个支出记录`);
+                    document.getElementById('syncData').value = '';
                 } else {
-                    throw new Error('保存失败');
+                    showMessage('数据格式不正确', 'error');
                 }
             } catch (error) {
-                console.warn('云端保存失败，已保存到本地:', error);
-                localStorage.setItem('budgets', JSON.stringify(budgets));
-                localStorage.setItem('expenses', JSON.stringify(expenses));
-                showNotification('暂时保存到本地，稍后会自动同步', 'warning');
+                showMessage('数据解析失败: ' + error.message, 'error');
             }
         }
 
-        // 重新连接云端
-        async function reconnectCloud() {
-            console.log('🔄 尝试重新连接云端...');
-            await initCloudStorage();
+        // 合并同步数据
+        function mergeSyncData() {
+            const dataString = document.getElementById('syncData').value.trim();
+            if (!dataString) {
+                showMessage('请粘贴要合并的数据', 'error');
+                return;
+            }
+
+            try {
+                const data = JSON.parse(dataString);
+                if (data.budgets && data.expenses) {
+                    let newBudgets = 0;
+                    let newExpenses = 0;
+
+                    // 合并预算数据
+                    data.budgets.forEach(budget => {
+                        if (!budgets.find(b => b.id === budget.id)) {
+                            budgets.push(budget);
+                            newBudgets++;
+                        }
+                    });
+
+                    // 合并支出数据
+                    data.expenses.forEach(expense => {
+                        if (!expenses.find(e => e.id === expense.id)) {
+                            expenses.push(expense);
+                            newExpenses++;
+                        }
+                    });
+
+                    saveData();
+                    updateDisplays();
+                    showMessage(`✅ 数据合并成功！新增 ${newBudgets} 个预算和 ${newExpenses} 个支出记录`);
+                    document.getElementById('syncData').value = '';
+                } else {
+                    showMessage('数据格式不正确', 'error');
+                }
+            } catch (error) {
+                showMessage('数据解析失败: ' + error.message, 'error');
+            }
+        }
+
+        // 文件导入导出
+        function exportImport() {
+            const data = {
+                teamRoom: teamRoom,
+                budgets: budgets,
+                expenses: expenses,
+                exportTime: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `PPS团队数据_${teamRoom}_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showMessage('📤 团队数据文件已导出！可以发送给团队成员导入');
         }
 
         // 更新连接状态
         function updateConnectionStatus(status) {
             const statusElement = document.getElementById('connectionStatus');
             const statusDot = statusElement.querySelector('.status-dot');
+            const statusText = statusElement.querySelector('span');
 
-            statusElement.className = 'status-badge';
+            statusElement.className = 'connection-status';
 
-            if (status === 'connected') {
-                statusElement.classList.add('status-connected');
-                statusElement.innerHTML = '<span class="status-dot" style="background: #26de81;"></span><span>✓ 云端协作模式</span>';
-            } else if (status === 'connecting') {
-                statusElement.classList.add('status-connecting');
-                statusElement.innerHTML = '<span class="status-dot" style="background: #ffa502;"></span><span>🔄 连接云端中...</span>';
-            } else if (status === 'error') {
-                statusElement.classList.add('status-error');
-                statusElement.innerHTML = '<span class="status-dot" style="background: #ff4757;"></span><span>⚠️ 本地模式</span>';
+            switch(status) {
+                case 'connected':
+                    statusElement.classList.add('status-connected');
+                    statusText.textContent = '☁️ 云端协作';
+                    break;
+                case 'connecting':
+                    statusElement.classList.add('status-connecting');
+                    statusText.textContent = '🔄 初始化协作...';
+                    break;
+                case 'manual':
+                    statusElement.classList.add('status-manual');
+                    statusText.textContent = '📱 手动协作';
+                    break;
             }
         }
 
-        // 显示通知
-        function showNotification(message, type = 'success') {
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                top: 100px;
-                right: 30px;
-                padding: 15px 20px;
-                background: ${type === 'success' ? '#d4edda' : type === 'warning' ? '#fff3cd' : '#f8d7da'};
-                color: ${type === 'success' ? '#155724' : type === 'warning' ? '#856404' : '#721c24'};
-                border-radius: 8px;
-                font-weight: 600;
-                z-index: 10000;
-                animation: slideInRight 0.3s ease;
-            `;
-            notification.textContent = message;
-            document.body.appendChild(notification);
+        // 保存到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem('budgets', JSON.stringify(budgets));
+            localStorage.setItem('expenses', JSON.stringify(expenses));
+        }
+
+        // 从本地存储加载
+        function loadFromLocalStorage() {
+            const savedBudgets = localStorage.getItem('budgets');
+            const savedExpenses = localStorage.getItem('expenses');
+
+            if (savedBudgets) budgets = JSON.parse(savedBudgets);
+            if (savedExpenses) expenses = JSON.parse(savedExpenses);
+        }
+
+        // 显示消息
+        function showMessage(message, type = 'success') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type === 'success' ? 'success-message' : 'error-message';
+            if (type === 'info') messageDiv.className = 'success-message';
+            if (type === 'warning') messageDiv.className = 'error-message';
+            messageDiv.textContent = message;
+
+            const container = document.querySelector('.container');
+            container.insertBefore(messageDiv, container.firstChild);
 
             setTimeout(() => {
-                notification.remove();
-            }, 3000);
+                messageDiv.remove();
+            }, 6000);
         }
 
-        // 初始化
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('expenseDate').valueAsDate = new Date();
-            initCloudStorage();
+        // 标签切换
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
 
-            // 定期同步数据
-            setInterval(async () => {
-                if (isCloudConnected) {
-                    try {
-                        const response = await fetch(`${CLOUD_CONFIG.apiUrl}/${CLOUD_CONFIG.binId}/latest`, {
-                            headers: {
-                                'X-Master-Key': CLOUD_CONFIG.apiKey
-                            }
-                        });
-
-                        if (response.ok) {
-                            const data = await response.json();
-                            if (data.record) {
-                                const cloudBudgets = data.record.budgets || [];
-                                const cloudExpenses = data.record.expenses || [];
-
-                                // 简单的数据同步（以云端为准）
-                                if (JSON.stringify(budgets) !== JSON.stringify(cloudBudgets) ||
-                                    JSON.stringify(expenses) !== JSON.stringify(cloudExpenses)) {
-                                    budgets = cloudBudgets;
-                                    expenses = cloudExpenses;
-                                    updateAllViews();
-                                    console.log('🔄 数据已从云端同步');
-                                }
-                            }
-                        }
-                    } catch (error) {
-                        console.warn('数据同步失败:', error);
-                    }
-                }
-            }, 10000); // 每10秒同步一次
-        });
-
-        // 视图切换
-        function switchView(viewId) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.nav-tab').forEach(n => n.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
             event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+
+            updateDisplays();
         }
 
-        // 添加预算
-        async function addBudget() {
-            const projectName = document.getElementById('projectName').value.trim();
-            const projectOwner = document.getElementById('projectOwner').value;
-            const name = document.getElementById('categoryName').value;
-            const amount = parseFloat(document.getElementById('budgetAmount').value);
-            const period = document.getElementById('budgetPeriod').value;
-            const startDate = document.getElementById('budgetStartDate').value;
-            const endDate = document.getElementById('budgetEndDate').value;
-            const note = document.getElementById('budgetNote').value.trim();
+        // 更新所有显示
+        function updateDisplays() {
+            updateBudgetList();
+            updateExpenseList();
+            updatePendingList();
+            updateStats();
+            updateRelatedBudgetDropdown();
+        }
 
-            if (!projectName || !projectOwner || !name || !amount || amount <= 0 || !startDate || !endDate) {
-                alert('请填写所有必填项');
-                return;
-            }
-
-            if (new Date(endDate) <= new Date(startDate)) {
-                alert('结束日期必须晚于开始日期');
-                return;
-            }
+        // 预算申请表单提交
+        document.getElementById('budgetForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
 
             const budget = {
-                id: Date.now(),
-                projectName,
-                projectOwner,
-                name,
-                amount,
-                period,
-                startDate,
-                endDate,
-                note,
-                verificationStatus: 'pending',
-                createdAt: new Date().toISOString()
+                id: Date.now().toString(),
+                projectName: document.getElementById('projectName').value,
+                name: document.getElementById('budgetType').value,
+                amount: parseFloat(document.getElementById('budgetAmount').value),
+                startDate: document.getElementById('startDate').value,
+                description: document.getElementById('budgetDescription').value,
+                status: 'pending',
+                submittedBy: 'User',
+                submittedAt: new Date().toISOString(),
+                expenses: []
             };
 
             budgets.push(budget);
-            await saveToCloud();
-            updateAllViews();
+            await saveData();
+            updateDisplays();
 
-            // 清空表单
-            document.getElementById('projectName').value = '';
-            document.getElementById('projectOwner').value = '';
-            document.getElementById('categoryName').value = '';
-            document.getElementById('budgetAmount').value = '';
-            document.getElementById('budgetStartDate').value = '';
-            document.getElementById('budgetEndDate').value = '';
-            document.getElementById('budgetNote').value = '';
+            showMessage('✅ 预算申请提交成功！等待Jeremy审核');
+            clearBudgetForm();
+        });
 
-            showNotification('预算申请提交成功！团队可立即看到', 'success');
-        }
-
-        // 添加支出
-        async function addExpense() {
-            const budgetId = parseInt(document.getElementById('expenseCategory').value);
-            const expenseType = document.getElementById('expenseType').value;
-            const amount = parseFloat(document.getElementById('expenseAmount').value);
-            const date = document.getElementById('expenseDate').value;
-            const description = document.getElementById('expenseDescription').value.trim();
-            const eaNumber = document.getElementById('eaNumber').value.trim();
-            const ecNumber = document.getElementById('ecNumber').value.trim();
-            const isAccrued = document.getElementById('isAccrued').value;
-
-            if (!budgetId || !expenseType || !amount || amount <= 0 || !date) {
-                alert('请填写所有必填项');
-                return;
-            }
+        // 支出记录表单提交
+        document.getElementById('expenseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
 
             const expense = {
-                id: Date.now(),
-                budgetId,
-                expenseType,
-                amount,
-                date,
-                description,
-                eaNumber,
-                ecNumber,
-                isAccrued,
-                verificationStatus: 'pending',
-                createdAt: new Date().toISOString()
+                id: Date.now().toString(),
+                date: document.getElementById('expenseDate').value,
+                expenseType: document.getElementById('expenseType').value,
+                amount: parseFloat(document.getElementById('expenseAmount').value),
+                description: document.getElementById('expenseDescription').value,
+                relatedBudget: document.getElementById('relatedBudget').value,
+                submittedBy: 'User',
+                submittedAt: new Date().toISOString()
             };
 
             expenses.push(expense);
-            await saveToCloud();
-            updateAllViews();
+            await saveData();
+            updateDisplays();
 
-            // 清空表单
-            document.getElementById('expenseAmount').value = '';
-            document.getElementById('expenseDescription').value = '';
-            document.getElementById('expenseType').value = '';
-            document.getElementById('eaNumber').value = '';
-            document.getElementById('ecNumber').value = '';
-            document.getElementById('isAccrued').value = '';
+            showMessage('✅ 支出记录添加成功！');
+            clearExpenseForm();
+        });
 
-            showNotification('支出记录添加成功！团队可立即看到', 'success');
+        // 清空表单
+        function clearBudgetForm() {
+            document.getElementById('budgetForm').reset();
         }
 
-        // 更新所有视图
-        function updateAllViews() {
-            updateBudgetList();
-            updateExpenseCategoryDropdown();
-            updateExpenseList();
-            updateTracking();
-            updateVerifyList();
-            updateTabCounts();
+        function clearExpenseForm() {
+            document.getElementById('expenseForm').reset();
         }
 
-        // 更新标签页计数
-        function updateTabCounts() {
-            const pendingBudgets = budgets.filter(b => b.verificationStatus === 'pending').length;
-            const pendingExpenses = expenses.filter(e => e.verificationStatus === 'pending').length;
-            const totalPending = pendingBudgets + pendingExpenses;
+        // Jeremy审核功能
+        async function reviewBudget(budgetId, decision, note = '') {
+            const budgetIndex = budgets.findIndex(b => b.id === budgetId);
+            if (budgetIndex !== -1) {
+                budgets[budgetIndex].status = decision;
+                budgets[budgetIndex].reviewedBy = 'Jeremy';
+                budgets[budgetIndex].reviewedAt = new Date().toISOString();
+                budgets[budgetIndex].reviewNote = note;
 
-            const verifyTab = document.getElementById('verifyTab');
-            if (totalPending > 0) {
-                verifyTab.innerHTML = `✅ 待审核 (${totalPending})`;
-            } else {
-                verifyTab.innerHTML = '✅ 待审核 (Jeremy)';
+                await saveData();
+                updateDisplays();
+                showMessage(`✅ 预算${decision === 'approved' ? '已批准' : '已拒绝'}！`);
             }
         }
 
         // 更新预算列表
         function updateBudgetList() {
-            const container = document.getElementById('budgetList');
+            const budgetList = document.getElementById('budgetList');
+            const approvedBudgets = budgets.filter(b => b.status === 'approved');
 
-            if (budgets.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💰</div><h3>还没有预算</h3><p>创建第一个预算申请</p></div>';
+            if (approvedBudgets.length === 0) {
+                budgetList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>暂无已批准的预算项目</p></div>';
                 return;
             }
 
-            let html = '<div class="table-wrapper"><table><thead><tr><th>状态</th><th>项目</th><th>负责人</th><th>类别</th><th>金额</th><th>周期</th><th>日期</th><th>备注</th></tr></thead><tbody>';
-
-            budgets.forEach(budget => {
-                const statusBadge = getStatusBadge(budget.verificationStatus);
-                html += `
-                    <tr>
-                        <td>${statusBadge}</td>
-                        <td><strong>${budget.projectName}</strong></td>
-                        <td>${budget.projectOwner}</td>
-                        <td><span class="tag">${budget.name}</span></td>
-                        <td><strong>$${budget.amount.toLocaleString()}</strong></td>
-                        <td>${budget.period}</td>
-                        <td>${budget.startDate} 至 ${budget.endDate}</td>
-                        <td>${budget.note || '-'}</td>
-                    </tr>
-                `;
-            });
-
-            html += '</tbody></table></div>';
-            container.innerHTML = html;
-        }
-
-        // 更新支出类别下拉框
-        function updateExpenseCategoryDropdown() {
-            const select = document.getElementById('expenseCategory');
-
-            if (budgets.length === 0) {
-                select.innerHTML = '<option value="">暂无可用预算</option>';
-                select.disabled = true;
-                return;
-            }
-
-            select.disabled = false;
-            let html = '<option value="">选择预算类别</option>';
-            budgets.forEach(budget => {
-                html += `<option value="${budget.id}">${budget.name} - ${budget.projectName}</option>`;
-            });
-            select.innerHTML = html;
+            budgetList.innerHTML = approvedBudgets.map(budget => `
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <div class="record-title">${budget.projectName}</div>
+                            <span class="status-badge status-${budget.status}">${getStatusText(budget.status)}</span>
+                        </div>
+                        <div class="record-amount">$${budget.amount.toFixed(2)}</div>
+                    </div>
+                    <div class="record-details">
+                        <div class="record-detail">
+                            <div class="record-detail-label">预算类型</div>
+                            <div class="record-detail-value">${budget.name}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">开始日期</div>
+                            <div class="record-detail-value">${budget.startDate}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">预算说明</div>
+                            <div class="record-detail-value">${budget.description || '无'}</div>
+                        </div>
+                        ${budget.reviewNote ? `
+                        <div class="record-detail">
+                            <div class="record-detail-label">审核备注</div>
+                            <div class="record-detail-value">${budget.reviewNote}</div>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `).join('');
         }
 
         // 更新支出列表
         function updateExpenseList() {
-            const container = document.getElementById('expenseList');
+            const expenseList = document.getElementById('expenseList');
 
             if (expenses.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📝</div><h3>还没有支出记录</h3><p>添加第一笔支出</p></div>';
+                expenseList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💸</div><p>暂无支出记录</p></div>';
                 return;
             }
 
-            let html = '<div class="table-wrapper"><table><thead><tr><th>状态</th><th>日期</th><th>项目</th><th>预算类别</th><th>支出类别</th><th>金额</th><th>说明</th></tr></thead><tbody>';
-
-            expenses.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(expense => {
-                const budget = budgets.find(b => b.id === expense.budgetId);
-                const budgetName = budget ? budget.name : '未知';
-                const projectName = budget ? budget.projectName : '-';
-                const statusBadge = getStatusBadge(expense.verificationStatus);
-
-                html += `
-                    <tr>
-                        <td>${statusBadge}</td>
-                        <td>${expense.date}</td>
-                        <td>${projectName}</td>
-                        <td><span class="tag">${budgetName}</span></td>
-                        <td><span class="tag">${expense.expenseType}</span></td>
-                        <td><strong>$${expense.amount.toLocaleString()}</strong></td>
-                        <td>${expense.description || '-'}</td>
-                    </tr>
-                `;
-            });
-
-            html += '</tbody></table></div>';
-            container.innerHTML = html;
-        }
-
-        // 更新追踪视图
-        function updateTracking() {
-            const container = document.getElementById('trackingList');
-
-            if (budgets.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📈</div><h3>没有预算数据</h3><p>请先创建预算申请</p></div>';
-                return;
-            }
-
-            let html = '';
-            budgets.forEach(budget => {
-                const budgetExpenses = expenses.filter(e => e.budgetId === budget.id);
-                const totalExpense = budgetExpenses.reduce((sum, e) => sum + e.amount, 0);
-                const remaining = budget.amount - totalExpense;
-                const percentage = Math.min((totalExpense / budget.amount * 100), 100).toFixed(1);
-
-                html += `
-                    <div class="card">
-                        <h3>${budget.name} - ${budget.projectName}</h3>
-                        <p><strong>负责人：</strong>${budget.projectOwner}</p>
-                        <p><strong>总预算：</strong>$${budget.amount.toLocaleString()}</p>
-                        <p><strong>已支出：</strong>$${totalExpense.toLocaleString()}</p>
-                        <p><strong>剩余：</strong>$${remaining.toLocaleString()}</p>
-                        <p><strong>使用率：</strong>${percentage}%</p>
+            expenseList.innerHTML = expenses.map(expense => `
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <div class="record-title">${expense.expenseType}</div>
+                        </div>
+                        <div class="record-amount">$${expense.amount.toFixed(2)}</div>
                     </div>
-                `;
-            });
-
-            container.innerHTML = html;
+                    <div class="record-details">
+                        <div class="record-detail">
+                            <div class="record-detail-label">支出日期</div>
+                            <div class="record-detail-value">${expense.date}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">支出说明</div>
+                            <div class="record-detail-value">${expense.description || '无'}</div>
+                        </div>
+                        ${expense.relatedBudget ? `
+                        <div class="record-detail">
+                            <div class="record-detail-label">关联预算</div>
+                            <div class="record-detail-value">${budgets.find(b => b.id === expense.relatedBudget)?.projectName || '未知'}</div>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // 更新审核列表
-        function updateVerifyList() {
-            const container = document.getElementById('verifyList');
-            const pendingBudgets = budgets.filter(b => b.verificationStatus === 'pending');
-            const pendingExpenses = expenses.filter(e => e.verificationStatus === 'pending');
+        // 更新待审核列表
+        function updatePendingList() {
+            const pendingList = document.getElementById('pendingList');
+            const pendingBudgets = budgets.filter(b => b.status === 'pending');
 
-            if (pendingBudgets.length === 0 && pendingExpenses.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><h3>暂无待审核项目</h3><p>所有申请都已处理完毕</p></div>';
+            if (pendingBudgets.length === 0) {
+                pendingList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><p>暂无待审核的预算申请</p></div>';
                 return;
             }
 
-            let html = '';
-
-            if (pendingBudgets.length > 0) {
-                html += '<h3>待审核预算申请 (' + pendingBudgets.length + ')</h3>';
-                html += '<div class="table-wrapper"><table><thead><tr><th>项目</th><th>负责人</th><th>类别</th><th>金额</th><th>提交时间</th></tr></thead><tbody>';
-
-                pendingBudgets.forEach(budget => {
-                    html += `
-                        <tr>
-                            <td><strong>${budget.projectName}</strong></td>
-                            <td>${budget.projectOwner}</td>
-                            <td><span class="tag">${budget.name}</span></td>
-                            <td><strong>$${budget.amount.toLocaleString()}</strong></td>
-                            <td>${new Date(budget.createdAt).toLocaleString()}</td>
-                        </tr>
-                    `;
-                });
-
-                html += '</tbody></table></div><br>';
-            }
-
-            if (pendingExpenses.length > 0) {
-                html += '<h3>待审核支出记录 (' + pendingExpenses.length + ')</h3>';
-                html += '<div class="table-wrapper"><table><thead><tr><th>日期</th><th>项目</th><th>类别</th><th>金额</th><th>提交时间</th></tr></thead><tbody>';
-
-                pendingExpenses.forEach(expense => {
-                    const budget = budgets.find(b => b.id === expense.budgetId);
-                    const projectName = budget ? budget.projectName : '-';
-
-                    html += `
-                        <tr>
-                            <td>${expense.date}</td>
-                            <td>${projectName}</td>
-                            <td><span class="tag">${expense.expenseType}</span></td>
-                            <td><strong>$${expense.amount.toLocaleString()}</strong></td>
-                            <td>${new Date(expense.createdAt).toLocaleString()}</td>
-                        </tr>
-                    `;
-                });
-
-                html += '</tbody></table></div>';
-            }
-
-            container.innerHTML = html;
+            pendingList.innerHTML = pendingBudgets.map(budget => `
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <div class="record-title">${budget.projectName}</div>
+                            <span class="status-badge status-pending">待审核</span>
+                        </div>
+                        <div class="record-amount">$${budget.amount.toFixed(2)}</div>
+                    </div>
+                    <div class="record-details">
+                        <div class="record-detail">
+                            <div class="record-detail-label">预算类型</div>
+                            <div class="record-detail-value">${budget.name}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">开始日期</div>
+                            <div class="record-detail-value">${budget.startDate}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">申请人</div>
+                            <div class="record-detail-value">${budget.submittedBy}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">申请时间</div>
+                            <div class="record-detail-value">${new Date(budget.submittedAt).toLocaleString()}</div>
+                        </div>
+                        <div class="record-detail">
+                            <div class="record-detail-label">预算说明</div>
+                            <div class="record-detail-value">${budget.description || '无'}</div>
+                        </div>
+                    </div>
+                    <div class="jeremy-actions">
+                        <input type="text" id="note-${budget.id}" placeholder="审核备注（可选）" style="margin-bottom: 10px;">
+                        <button class="btn" onclick="reviewBudget('${budget.id}', 'approved', document.getElementById('note-${budget.id}').value)">✅ 批准</button>
+                        <button class="btn btn-danger" onclick="reviewBudget('${budget.id}', 'rejected', document.getElementById('note-${budget.id}').value)">❌ 拒绝</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // 获取状态徽章
-        function getStatusBadge(status) {
-            const badges = {
-                'pending': '<span class="tag" style="background: #fff3cd; color: #856404;">⏳ 待审核</span>',
-                'approved': '<span class="tag" style="background: #d4edda; color: #155724;">✓ 已通过</span>',
-                'rejected': '<span class="tag" style="background: #f8d7da; color: #721c24;">✗ 已拒绝</span>'
+        // 更新统计信息
+        function updateStats() {
+            const approvedBudgets = budgets.filter(b => b.status === 'approved');
+            const totalBudgetAmount = approvedBudgets.reduce((sum, b) => sum + b.amount, 0);
+            const totalExpenseAmount = expenses.reduce((sum, e) => sum + e.amount, 0);
+
+            document.getElementById('totalBudgets').textContent = approvedBudgets.length;
+            document.getElementById('totalBudgetAmount').textContent = '$' + totalBudgetAmount.toFixed(2);
+            document.getElementById('totalExpenses').textContent = expenses.length;
+            document.getElementById('totalExpenseAmount').textContent = '$' + totalExpenseAmount.toFixed(2);
+        }
+
+        // 更新关联预算下拉菜单
+        function updateRelatedBudgetDropdown() {
+            const dropdown = document.getElementById('relatedBudget');
+            const approvedBudgets = budgets.filter(b => b.status === 'approved');
+
+            dropdown.innerHTML = '<option value="">无关联预算</option>' +
+                approvedBudgets.map(budget =>
+                    `<option value="${budget.id">${budget.projectName} - $${budget.amount.toFixed(2)}</option>`
+                ).join('');
+        }
+
+        // 获取状态文本
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': '待审核',
+                'approved': '已批准',
+                'rejected': '已拒绝'
             };
-            return badges[status] || badges['pending'];
+            return statusMap[status] || status;
         }
+
+        // 页面加载时初始化
+        window.addEventListener('load', function() {
+            // 先加载本地数据
+            loadFromLocalStorage();
+            updateDisplays();
+
+            // 初始化协作系统
+            initCollaboration();
+        });
     </script>
 </body>
 </html>
